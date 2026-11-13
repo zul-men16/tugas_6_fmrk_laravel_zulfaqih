@@ -1,0 +1,446 @@
+{
+  "info": {
+    "_postman_id": "c4d02847-8172-4d7a-b91c-1979b9a4c5a3",
+    "name": "Tugas 5 Laravel API - Genre & Author (Full CRUD)",
+    "description": "Collection API untuk pengujian Tugas 5 Framework Laravel ZULFAQIH ASHAR HASAN UNIVERSITAS TRISAKTI - Show, Update, Destroy & Validation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Genre",
+      "item": [
+        {
+          "name": "1. GET All Genres (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/genres",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres"]
+            }
+          }
+        },
+        {
+          "name": "2. POST Create Genre - Success (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Misteri\",\n  \"description\": \"Kisah penuh teka-teki, investigasi detektif, dan pengungkapan rahasia.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/genres",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres"]
+            }
+          }
+        },
+        {
+          "name": "3. POST Create Genre - Validation Error (422 Unprocessable)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"description\": \"Mencoba membuat genre tanpa nama.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/genres",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres"]
+            }
+          }
+        },
+        {
+          "name": "4. GET Show Genre by ID - Success (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/genres/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres", "1"]
+            }
+          }
+        },
+        {
+          "name": "5. GET Show Genre by ID - Not Found (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/genres/99999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres", "99999"]
+            }
+          }
+        },
+        {
+          "name": "6. PUT Update Genre - Success (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fiksi Ilmiah Modern\",\n  \"description\": \"Karya sastra imajinatif berfokus pada teknologi masa depan yang diperbarui.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/genres/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres", "1"]
+            }
+          }
+        },
+        {
+          "name": "7. PUT Update Genre - Validation Error (422 Unprocessable)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"description\": \"Nama dikosongkan\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/genres/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres", "1"]
+            }
+          }
+        },
+        {
+          "name": "8. PUT Update Genre - Not Found (404 Not Found)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Genre Tidak Ada\",\n  \"description\": \"Uji update ID 99999\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/genres/99999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres", "99999"]
+            }
+          }
+        },
+        {
+          "name": "9. DELETE Destroy Genre - Success (200 OK)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/genres/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres", "1"]
+            }
+          }
+        },
+        {
+          "name": "10. DELETE Destroy Genre - Not Found (404 Not Found)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/genres/99999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "genres", "99999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Author",
+      "item": [
+        {
+          "name": "1. GET All Authors (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/authors",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors"]
+            }
+          }
+        },
+        {
+          "name": "2. POST Create Author - Success (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Habiburrahman El Shirazy\",\n  \"country\": \"Indonesia\",\n  \"bio\": \"Novelis Indonesia nomor 1, sarjana Al-Azhar Mesir.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/authors",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors"]
+            }
+          }
+        },
+        {
+          "name": "3. POST Create Author - Validation Error (422 Unprocessable)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"country\": \"Indonesia\",\n  \"bio\": \"Penulis tanpa nama\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/authors",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors"]
+            }
+          }
+        },
+        {
+          "name": "4. GET Show Author by ID - Success (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/authors/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors", "1"]
+            }
+          }
+        },
+        {
+          "name": "5. GET Show Author by ID - Not Found (404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/authors/99999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors", "99999"]
+            }
+          }
+        },
+        {
+          "name": "6. PUT Update Author - Success (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pramoedya Ananta Toer (Updated)\",\n  \"country\": \"Indonesia\",\n  \"bio\": \"Sastrawan legendaris Indonesia penerima Ramon Magsaysay Award.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/authors/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors", "1"]
+            }
+          }
+        },
+        {
+          "name": "7. PUT Update Author - Validation Error (422 Unprocessable)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"country\": \"Indonesia\",\n  \"bio\": \"Nama kosong\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/authors/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors", "1"]
+            }
+          }
+        },
+        {
+          "name": "8. PUT Update Author - Not Found (404 Not Found)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Penulis Tidak Ada\",\n  \"country\": \"Indonesia\",\n  \"bio\": \"Uji update ID 99999\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/authors/99999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors", "99999"]
+            }
+          }
+        },
+        {
+          "name": "9. DELETE Destroy Author - Success (200 OK)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/authors/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors", "1"]
+            }
+          }
+        },
+        {
+          "name": "10. DELETE Destroy Author - Not Found (404 Not Found)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/authors/99999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "authors", "99999"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}
