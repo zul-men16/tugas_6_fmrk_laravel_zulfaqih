@@ -2,20 +2,25 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Database\Seeders\DatabaseSeeder;
-use App\Models\Genre;
 use App\Models\Author;
+use App\Models\Genre;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
+use Tests\TestCase;
 
 class GenreAuthorTest extends TestCase
 {
     use RefreshDatabase;
 
+    private User $admin;
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
+        $this->admin = User::where('role', 'admin')->firstOrFail();
     }
 
     public function test_can_read_all_genres(): void
@@ -38,6 +43,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_can_create_genre_with_valid_data(): void
     {
+        Sanctum::actingAs($this->admin);
         $payload = [
             'name' => 'Petualangan',
             'description' => 'Genre yang menceritakan perjalanan dan eksplorasi seru.',
@@ -61,6 +67,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_create_genre_fails_when_name_is_missing(): void
     {
+        Sanctum::actingAs($this->admin);
         $payload = [
             'description' => 'Tanpa nama',
         ];
@@ -73,6 +80,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_create_genre_fails_when_name_is_duplicate(): void
     {
+        Sanctum::actingAs($this->admin);
         $payload = [
             'name' => 'Fiksi',
             'description' => 'Duplikat fiksi',
@@ -114,6 +122,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_can_update_genre_with_valid_data(): void
     {
+        Sanctum::actingAs($this->admin);
         $genre = Genre::first();
 
         $payload = [
@@ -141,6 +150,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_update_genre_fails_when_input_is_invalid(): void
     {
+        Sanctum::actingAs($this->admin);
         $genre = Genre::first();
 
         $payload = [
@@ -156,6 +166,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_update_genre_returns_404_when_not_found(): void
     {
+        Sanctum::actingAs($this->admin);
         $payload = [
             'name' => 'Genre Baru',
             'description' => 'Deskripsi',
@@ -172,6 +183,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_can_delete_existing_genre(): void
     {
+        Sanctum::actingAs($this->admin);
         $genre = Genre::first();
 
         $response = $this->deleteJson('/api/genres/' . $genre->id);
@@ -188,6 +200,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_delete_genre_returns_404_when_not_found(): void
     {
+        Sanctum::actingAs($this->admin);
         $response = $this->deleteJson('/api/genres/99999');
 
         $response->assertStatus(404);
@@ -217,6 +230,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_can_create_author_with_valid_data(): void
     {
+        Sanctum::actingAs($this->admin);
         $payload = [
             'name' => 'Habiburrahman El Shirazy',
             'bio' => 'Novelis Indonesia nomor 1, sarjana Al-Azhar Mesir.',
@@ -241,6 +255,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_create_author_fails_when_name_is_missing(): void
     {
+        Sanctum::actingAs($this->admin);
         $payload = [
             'bio' => 'Penulis tanpa nama',
         ];
@@ -281,6 +296,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_can_update_author_with_valid_data(): void
     {
+        Sanctum::actingAs($this->admin);
         $author = Author::first();
 
         $payload = [
@@ -309,6 +325,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_update_author_fails_when_input_is_invalid(): void
     {
+        Sanctum::actingAs($this->admin);
         $author = Author::first();
 
         $payload = [
@@ -324,6 +341,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_update_author_returns_404_when_not_found(): void
     {
+        Sanctum::actingAs($this->admin);
         $payload = [
             'name' => 'Author Baru',
             'country' => 'Indonesia',
@@ -340,6 +358,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_can_delete_existing_author(): void
     {
+        Sanctum::actingAs($this->admin);
         $author = Author::first();
 
         $response = $this->deleteJson('/api/authors/' . $author->id);
@@ -356,6 +375,7 @@ class GenreAuthorTest extends TestCase
 
     public function test_delete_author_returns_404_when_not_found(): void
     {
+        Sanctum::actingAs($this->admin);
         $response = $this->deleteJson('/api/authors/99999');
 
         $response->assertStatus(404);
